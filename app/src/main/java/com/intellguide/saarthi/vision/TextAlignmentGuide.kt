@@ -1,4 +1,4 @@
-package com.intellguide.intellguide.vision
+package com.intellguide.saarthi.vision
 
 import com.google.mlkit.vision.text.Text
 import kotlin.math.abs
@@ -132,3 +132,4 @@ class TextAlignmentGuide(
         consecutiveSteadyFrames = 0
     }
 }
+

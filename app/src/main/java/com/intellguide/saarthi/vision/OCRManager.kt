@@ -1,4 +1,4 @@
-package com.intellguide.intellguide.vision
+package com.intellguide.saarthi.vision
 
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
@@ -200,3 +200,4 @@ class OCRManager {
         // ML Kit clients close gracefully
     }
 }
+

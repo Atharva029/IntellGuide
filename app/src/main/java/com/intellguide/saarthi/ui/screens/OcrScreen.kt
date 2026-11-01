@@ -1,4 +1,4 @@
-package com.intellguide.intellguide.ui.screens
+package com.intellguide.saarthi.ui.screens
 
 import android.app.Activity
 import android.graphics.Bitmap
@@ -42,15 +42,15 @@ import androidx.core.content.ContextCompat
 import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
-import com.intellguide.intellguide.ui.VoiceViewModel
-import com.intellguide.intellguide.ui.theme.*
-import com.intellguide.intellguide.vision.OCRManager
-import com.intellguide.intellguide.vision.TextAlignmentGuide
+import com.intellguide.saarthi.ui.VoiceViewModel
+import com.intellguide.saarthi.ui.theme.*
+import com.intellguide.saarthi.vision.OCRManager
+import com.intellguide.saarthi.vision.TextAlignmentGuide
 import java.io.File
 import java.util.concurrent.Executors
 
 /**
- * OCR Screen — Redesigned for speed + blind-user alignment.
+ * OCR Screen — Designed for speed + blind-user alignment.
  *
  * Architecture:
  *   1. Live camera preview runs ML Kit text detection at ~3 FPS for a cheap check only.
@@ -648,7 +648,7 @@ fun OcrScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "IntellGuide needs camera access to detect and read text from signs and documents.",
+                        text = "Saarthi needs camera access to detect and read text from signs and documents.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted,
                         textAlign = TextAlign.Center
@@ -667,3 +667,4 @@ fun OcrScreen(
         }
     }
 }
+

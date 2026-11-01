@@ -26,6 +26,7 @@ import com.intellguide.saarthi.ui.screens.CameraPreviewScreen
 import com.intellguide.saarthi.ui.screens.CurrencyDetectorScreen
 import com.intellguide.saarthi.ui.screens.DashboardScreen
 import com.intellguide.saarthi.ui.screens.ModuleDetailScreen
+import com.intellguide.saarthi.ui.screens.OcrScreen
 import com.intellguide.saarthi.ui.screens.VoiceScreen
 import com.intellguide.saarthi.ui.theme.SaarthiTheme
 
@@ -181,13 +182,12 @@ class MainActivity : ComponentActivity() {
                             }
 
                             Screen.OcrReader -> {
-                                ModuleDetailScreen(
-                                    title = "Read Text (OCR)",
-                                    subtitle = "Reads signs, notice boards, documents, and labels",
-                                    icon = Icons.Default.TextFields,
-                                    accentColor = Color(0xFF8B5CF6),
-                                    statusText = "Text recognition engine ready. Point camera at text.",
+                                OcrScreen(
                                     viewModel = voiceViewModel,
+                                    hasCameraPermission = hasCameraPermission,
+                                    onRequestCameraPermission = {
+                                        cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                    },
                                     onBack = {
                                         voiceViewModel.navigateTo(Screen.HomeDashboard, "Returned to Home Dashboard.")
                                     }
