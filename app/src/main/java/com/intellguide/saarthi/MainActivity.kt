@@ -3,6 +3,7 @@ package com.intellguide.saarthi
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -280,4 +281,21 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    /**
+     * Hardware Shortcut: Volume Up or Volume Down single press toggles the Voice Assistant mic.
+     * Prevents key auto-repeat glitches and suppresses the default system volume slider.
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        return when (keyCode) {
+            KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN -> {
+                if (event?.repeatCount == 0) {
+                    voiceViewModel.onMicButtonClicked()
+                }
+                true
+            }
+            else -> super.onKeyDown(keyCode, event)
+        }
+    }
 }
+
